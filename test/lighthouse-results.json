@@ -1,0 +1,54 @@
+[
+  {
+    "url": "https://rentesgenevoises.ch/",
+    "device": "desktop",
+    "score": 91,
+    "metrics": {
+      "firstContentfulPaint": 565.0849999999999,
+      "speedIndex": 2603.501650939807,
+      "largestContentfulPaint": 1174.24,
+      "timeToInteractive": 1758.0517,
+      "totalBlockingTime": 9.5,
+      "cumulativeLayoutShift": 0.0025813496890908973
+    }
+  },
+  {
+    "url": "https://rentesgenevoises.ch/",
+    "device": "mobile",
+    "score": 55.00000000000001,
+    "metrics": {
+      "firstContentfulPaint": 1899.2259999999999,
+      "speedIndex": 10391.657775465945,
+      "largestContentfulPaint": 23003.507999999998,
+      "timeToInteractive": 23138.203499999996,
+      "totalBlockingTime": 394.5,
+      "cumulativeLayoutShift": 0.00009495626999094157
+    }
+  },
+  {
+    "url": "https://rentesgenevoises-ch.netlify.app/",
+    "device": "desktop",
+    "score": 91,
+    "metrics": {
+      "firstContentfulPaint": 1171.7015,
+      "speedIndex": 1399.3393420695145,
+      "largestContentfulPaint": 1508.4609999999998,
+      "timeToInteractive": 1508.4609999999998,
+      "totalBlockingTime": 0,
+      "cumulativeLayoutShift": 0.0003758825671225937
+    }
+  },
+  {
+    "url": "https://rentesgenevoises-ch.netlify.app/",
+    "device": "mobile",
+    "score": 69,
+    "metrics": {
+      "firstContentfulPaint": 3249.2335000000003,
+      "speedIndex": 4595.5450919230225,
+      "largestContentfulPaint": 6474.700500000001,
+      "timeToInteractive": 6474.700500000001,
+      "totalBlockingTime": 0,
+      "cumulativeLayoutShift": 0
+    }
+  }
+]
