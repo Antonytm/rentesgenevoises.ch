@@ -1,0 +1,81 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get fields
+const title = fields?.Title?.value;
+const subtitle = fields?.Subtitle?.value;
+const text = fields?.Text?.value;
+const textCenter = fields?.TextCenter?.value;
+const textLeft = fields?.TextLeft?.value;
+const textRight = fields?.TextRight?.value;
+const titleCenter = fields?.TitleCenter?.value;
+const titleLeft = fields?.TitleLeft?.value;
+const titleRight = fields?.TitleRight?.value;
+const mediaDesktop = fields?.MediaDesktop?.value;
+const ctaLink = fields?.CTALink?.value;
+---
+
+<section
+  class="product-highlight"
+  style={mediaDesktop?.src ? `background-image: url("${mediaDesktop.src}");` : ''}
+>
+  <div>
+    <div class="product-highlight__header">
+      <section class="title-module primary text-white">
+        <div class="container">
+          <div class="title-module__header">
+            {title && <h2 class="title-module__titleMontserat rte">{title}</h2>}
+            {subtitle && <h3 class="title-module__titleAdobe rte">{subtitle}</h3>}
+          </div>
+        </div>
+      </section>
+    </div>
+    {text && <h2 class="product-highlight__text">{text}</h2>}
+    <div class="text-column">
+      <div class="container container--big">
+        <section class="title-module secondary text-blue">
+          <div class="container"><div class="title-module__header"></div></div>
+        </section>
+        <div class="text-column--content odds false">
+          {titleLeft && textLeft && (
+            <div class="text-column--content__item">
+              <h2 class="text-column--content__item__title">{titleLeft}</h2>
+              <div class="text-column--content__item__text">{textLeft}</div>
+            </div>
+          )}
+          {titleCenter && textCenter && (
+            <div class="text-column--content__item">
+              <h2 class="text-column--content__item__title">{titleCenter}</h2>
+              <div class="text-column--content__item__text">{textCenter}</div>
+            </div>
+          )}
+          {titleRight && textRight && (
+            <div class="text-column--content__item">
+              <h2 class="text-column--content__item__title">{titleRight}</h2>
+              <div class="text-column--content__item__text">{textRight}</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+    {ctaLink?.href && (
+      <div class="product-highlight__cta">
+        <a
+          title={ctaLink.title || ''}
+          target={ctaLink.target || ''}
+          class="button button--primary"
+          href={ctaLink.href}
+        >
+          {ctaLink.text}
+        </a>
+      </div>
+    )}
+  </div>
+</section>

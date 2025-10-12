@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f7f7f7;
+}
+
+body a {
+  text-decoration: none;
+}
+
+/* White margins wrapper for the entire page content */
+.white-margins-wrapper {
+  background-color: #fff;
+  margin: 0;
+}

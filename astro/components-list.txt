@@ -1,0 +1,9 @@
+AdvantagesSlider
+ArticlesPreview
+ContactsModule
+DiscoveryModule
+Footer
+Header
+HeroMedia
+ProductHighlight
+ProductsPreview

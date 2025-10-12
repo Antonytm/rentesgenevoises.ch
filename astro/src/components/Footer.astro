@@ -1,0 +1,158 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get fields
+const iconList = fields?.IconList || [];
+const linkSectionLeft = fields?.LinkSectionLeft || [];
+const linkSectionRight = fields?.LinkSectionRight || [];
+const linkSectionsMain = fields?.LinkSectionsMain || [];
+---
+
+<footer class="footer">
+  <div class="footer--top">
+    <div class="container container--big">
+      <ul class="footer--top__list">
+        {iconList.map((item: any) => {
+          const image = item.fields?.Image?.value;
+          const link = item.fields?.Link?.value;
+
+          return (
+            <li class="footer--top__list__item">
+              {image?.src && (
+                <img
+                  alt={image.alt || 'logo'}
+                  width={image.width}
+                  height={image.height}
+                  class="img-responsive undefined"
+                  src={image.src}
+                />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div><div class="container container--big">
+    <div class="footer--middle">
+      {linkSectionsMain.map((section: any) => {
+        const sectionTitle = section.fields?.SectionTitle?.value;
+        const sectionLinkTitle = section.fields?.LinkTitle?.value;
+        const sectionLink = section.fields?.Link?.value;
+        const sublinks = section.fields?.Sublinks || [];
+
+        return (
+          <ul class="footer--middle__list">
+            <li>
+              {sectionLink?.href ? (
+                <a
+                  href={sectionLink.href}
+                  class=""
+                  title={sectionLink.title || ''}
+                  target={sectionLink.target || ''}
+                >
+                  <span class="footer--middle__list__title">{sectionTitle || sectionLinkTitle}</span>
+                </a>
+              ) : (
+                <span class="footer--middle__list__title">{sectionTitle || sectionLinkTitle}</span>
+              )}
+            </li>
+            {sublinks.map((sublink: any) => {
+              const linkTitle = sublink.fields?.LinkTitle?.value;
+              const link = sublink.fields?.Link?.value;
+
+              return (
+                link?.href && (
+                  <li class="footer--middle__list__item">
+                    <a
+                      title={link.title || ''}
+                      target={link.target || ''}
+                      class=""
+                      field="[object Object]"
+                      href={link.href}
+                    >
+                      {linkTitle || link.text}
+                    </a>
+                  </li>
+                )
+              );
+            })}
+          </ul>
+        );
+      })}
+    </div><div class="footer--bottom">
+      <div>
+        {linkSectionLeft.map((item: any) => {
+          const icon = item.fields?.Icon;
+          const linkTitle = item.fields?.LinkTitle?.value;
+          const link = item.fields?.Link?.value;
+
+          return (
+            <button class="button-icon button-icon--primary" type="button">
+              <span class="button-icon__icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="#000"
+                  viewBox="0 0 14 14"
+                  class="icon icon-linkedin"
+                >
+                  <g clip-path="url(#clip0_6807_366837)">
+                    <path d="M3.13 4.375H0V14h3.13V4.375zM11.659 4.488c-.034-.01-.065-.022-.1-.032a2.03 2.03 0 00-.127-.024 2.807 2.807 0 00-.562-.057c-1.825 0-2.983 1.327-3.364 1.84v-1.84H4.375V14h3.13V8.75s2.367-3.295 3.365-.875V14H14V7.505a3.122 3.122 0 00-2.341-3.017zM1.531 3.063a1.531 1.531 0 100-3.063 1.531 1.531 0 000 3.063z"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_6807_366837">
+                      <path d="M0 0H14V14H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </span>
+              <span class="button-icon__label">
+                <ul class="footer--bottom__list">
+                  <li class="footer--bottom__list__item">
+                    <a
+                      href={link?.href || '#'}
+                      target={link?.target || '_blank'}
+                      rel="noopener noreferrer"
+                    >
+                      <span class="footer--bottom__list__item__text">
+                        {linkTitle}
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <ul class="footer--bottom__list">
+        {linkSectionRight.map((item: any) => {
+          const linkTitle = item.fields?.LinkTitle?.value;
+          const link = item.fields?.Link?.value;
+
+          return (
+            link?.href && (
+              <li class="footer--bottom__list__item">
+                <a
+                  title={link.title || ''}
+                  target={link.target || ''}
+                  class=""
+                  field="[object Object]"
+                  href={link.href}
+                >
+                  {linkTitle || link.text}
+                </a>
+              </li>
+            )
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</footer>

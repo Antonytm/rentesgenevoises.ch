@@ -1,0 +1,83 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get fields
+const items = fields?.Items || [];
+const titleThin = fields?.TitleThin?.value;
+const titleItalic = fields?.TitleItalic?.value;
+const text = fields?.Text?.value;
+const ctaLink = fields?.CTALink?.value;
+---
+
+<div class="articles-preview">
+  <section class="title-module tertiary text-white">
+    <div class="container">
+      <div class="title-module__header">
+        {titleItalic && <h2 class="title-module__titleAdobe rte">{titleItalic}</h2>}
+        {titleThin && <h3 class="title-module__titleMontserat rte">{titleThin}</h3>}
+      </div>
+      {text && (
+        <div class="title-module__text rte">
+          <div set:html={text}></div>
+        </div>
+      )}
+    </div>
+  </section>
+  <div class="container container--big">
+    <div class="articles-preview--content">
+      <div class="articles-preview--content__grid articles-preview--content__secondLine">
+        {items.map((item: any, index: number) => {
+          const tag = item.fields?.Tag?.value;
+          const title = item.fields?.Title?.value;
+          const mediaDesktop = item.fields?.MediaDesktop?.value;
+          const url = item.url;
+
+          // Determine orientation class based on index: first item portrait, others landscape
+          const orientationClass = index === 0 ? 'portrait' : 'landscape';
+
+          return (
+            <a class="showcase-item cover" href={url || '#'}>
+              <div class={`showcase-item--image ${orientationClass}`}>
+                {mediaDesktop?.src && (
+                  <img
+                    class="img-responsive img-fill undefined"
+                    src={mediaDesktop.src}
+                    name={mediaDesktop.name}
+                    displayname={mediaDesktop.displayName}
+                    alt={title || mediaDesktop.displayName}
+                  />
+                )}
+              </div>
+              <div class="showcase-item--content">
+                {tag && <span class="showcase-item--content__tag">{tag}</span>}
+                {title && <h4 class="showcase-item--content__title rte">{title}</h4>}
+                <div class="showcase-item--content__link">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="#000" class="icon icon-arrow" viewBox="0 0 51 12">
+                    <path fill-rule="evenodd" d="M45.757.697L50.53 5.47a.75.75 0 010 1.06l-4.773 4.773a.75.75 0 01-1.06-1.06l3.492-3.493H0v-1.5h48.19l-3.493-3.493a.75.75 0 111.06-1.06z" clip-rule="evenodd"></path>
+                  </svg>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+  {ctaLink?.href && (
+    <a
+      title={ctaLink.title || ''}
+      target={ctaLink.target || ''}
+      class="button button--secondary"
+      href={ctaLink.href}
+    >
+      {ctaLink.text}
+    </a>
+  )}
+</div>

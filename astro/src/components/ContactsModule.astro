@@ -1,0 +1,102 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get fields
+const titleThin = fields?.TitleThin?.value;
+const titleItalic = fields?.TitleItalic?.value;
+const emailTitle = fields?.EmailTitle?.value;
+const emailText = fields?.EmailText?.value;
+const emailLink = fields?.EmailLink?.value;
+const phoneTitle = fields?.PhoneTitle?.value;
+const phoneText = fields?.PhoneText?.value;
+const phoneLink = fields?.PhoneLink?.value;
+const questionTitle = fields?.QuestionTitle?.value;
+const questionText = fields?.QuestionText?.value;
+const questionLink = fields?.QuestionLink?.value;
+---
+
+<section class="contact">
+  <div class="container">
+    <section class="title-module tertiary text-blue">
+      <div class="container">
+        <div class="title-module__header">
+          {titleItalic && <h2 class="title-module__titleMontserat rte">{titleItalic}</h2>}
+          {titleThin && <h3 class="title-module__titleAdobe rte">{titleThin}</h3>}
+        </div>
+      </div>
+    </section>
+    <div class="contact__contentWrapper">
+      {/* Email section */}
+      <div class="contact__content">
+        <span class="contact__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-mail" fill="#000" viewBox="0 0 48 33">
+            <path d="M47.571 3.536v25.928A3.545 3.545 0 0144.036 33H3.964A3.536 3.536 0 01.43 29.464V3.536A3.536 3.536 0 013.964 0h40.072a3.545 3.545 0 013.535 3.536zM2.786 29.464a1.179 1.179 0 001.178 1.179h40.072a1.179 1.179 0 001.178-1.179V3.536a1.179 1.179 0 00-1.178-1.179H3.964a1.179 1.179 0 00-1.178 1.179v25.928z"></path>
+            <path d="M24.047 18.867a1.16 1.16 0 01-.698-.226L2.088 3.31a1.179 1.179 0 111.386-1.886l20.573 14.831 20.47-14.831a1.178 1.178 0 111.395 1.886L24.745 18.64a1.197 1.197 0 01-.698.227z"></path>
+          </svg>
+        </span>
+        {emailTitle && <p class="contact__contentTitle">{emailTitle}</p>}
+        {emailText && <p class="contact__contentText">{emailText}</p>}
+        {emailLink?.href && (
+          <a
+            href={emailLink.href}
+            class="button button--secondary"
+            title={emailLink.title || ''}
+          >
+            {emailLink.text}
+          </a>
+        )}
+      </div>
+
+      {/* Phone section */}
+      <div class="contact__content">
+        <span class="contact__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-contact" fill="#000" viewBox="0 0 40 40">
+            <path d="M25.05 38.75a1.25 1.25 0 010-2.5 14.389 14.389 0 006.83-2.31 6.3 6.3 0 003-4.18 3.88 3.88 0 01-2.38-3.51v-5c-.003-.427.072-.85.22-1.25a3.708 3.708 0 012.18-2.24A17.89 17.89 0 0030.65 7a14.85 14.85 0 00-21.3 0A17.83 17.83 0 005.1 17.76 3.77 3.77 0 017.28 20c.138.403.213.824.22 1.25v5a3.75 3.75 0 01-7.5 0v-5a3.74 3.74 0 012.58-3.56C3.46 6.58 10.58 0 20 0c9.42 0 16.54 6.58 17.41 17.69A3.761 3.761 0 0140 21.25v5a3.71 3.71 0 01-2.5 3.55h-.1a8.791 8.791 0 01-4.24 6.23 16.7 16.7 0 01-8.11 2.72zm10-17.5v5a1.25 1.25 0 002.5 0v-5a1.25 1.25 0 10-2.5 0zm-32.5 0v5a1.25 1.25 0 102.5 0v-5a1.25 1.25 0 00-2.5 0z"></path>
+            <path d="M20.05 35a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"></path>
+          </svg>
+        </span>
+        {phoneTitle && <p class="contact__contentTitle">{phoneTitle}</p>}
+        {phoneText && <p class="contact__contentText">{phoneText}</p>}
+        {phoneLink?.href && (
+          <a
+            title={phoneLink.title || ''}
+            target={phoneLink.target || ''}
+            class="button button--secondary"
+            href={phoneLink.href + (phoneLink.anchor ? '#' + phoneLink.anchor : '')}
+          >
+            {phoneLink.text}
+          </a>
+        )}
+      </div>
+
+      {/* Appointment section */}
+      <div class="contact__content">
+        <span class="contact__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-chat" fill="none" viewBox="0 0 40 41">
+            <path d="M20.022 40.01a19.8 19.8 0 01-10.36-2.89l-7 1.75a1.26 1.26 0 01-1.19-.33 1.23 1.23 0 01-.32-1.18l1.74-7A20 20 0 1120.012 40l.01.01zm-10.13-5.48c.242 0 .478.07.68.2a17.47 17.47 0 10-5.26-5.25 1.25 1.25 0 01.17 1l-1.37 5.48 5.48-1.37c.098-.03.199-.05.3-.06z"></path>
+            <path d="M12.522 22.51a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM20.022 22.51a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM27.522 22.51a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"></path>
+          </svg>
+        </span>
+        {questionTitle && <p class="contact__contentTitle">{questionTitle}</p>}
+        {questionText && <p class="contact__contentText">{questionText}</p>}
+        {questionLink?.href && (
+          <a
+            title={questionLink.title || ''}
+            target={questionLink.target || ''}
+            class="button button--secondary"
+            href={questionLink.href}
+          >
+            {questionLink.text}
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>

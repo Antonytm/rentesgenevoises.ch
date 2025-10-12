@@ -1,0 +1,57 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get fields
+const titleThin = fields?.TitleThin?.value;
+const titleItalic = fields?.TitleItalic?.value;
+const text = fields?.Text?.value;
+const mediaDesktop = fields?.MediaDesktop?.value;
+const ctaLinkFirst = fields?.CTALinkFirst?.value;
+const ctaLinkSecond = fields?.CTALinkSecond?.value;
+---
+
+<section
+  class="discoveryModule"
+  style={mediaDesktop?.src ? `background-image: url("${mediaDesktop.src}");` : ''}
+>
+  <section class="title-module secondary text-white">
+    <div class="container">
+      <div class="title-module__header">
+        {titleThin && <h2 class="title-module__titleMontserat rte">{titleThin}</h2>}
+        {titleItalic && <h3 class="title-module__titleAdobe rte">{titleItalic}</h3>}
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    {text && <div class="discoveryModule__description rte">{text}</div>}
+    <div class="discoveryModule__cta-container">
+      {ctaLinkFirst?.href && (
+        <a
+          title={ctaLinkFirst.title || ''}
+          target={ctaLinkFirst.target || ''}
+          class="button button--primary"
+          href={ctaLinkFirst.href}
+        >
+          {ctaLinkFirst.text}
+        </a>
+      )}
+      {ctaLinkSecond?.href && (
+        <a
+          title={ctaLinkSecond.title || ''}
+          target={ctaLinkSecond.target || ''}
+          class="button button--primary"
+          href={ctaLinkSecond.href}
+        >
+          {ctaLinkSecond.text}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

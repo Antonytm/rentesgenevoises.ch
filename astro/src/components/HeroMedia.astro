@@ -1,0 +1,198 @@
+---
+export interface Props {
+  route?: any;
+}
+
+const { route } = Astro.props;
+const fields = route?.fields;
+const params = route?.params;
+const rendering = route?.rendering;
+
+// Get items from fields
+const items = fields?.Items || [];
+
+// Get the first video URL for the modal (from slide 3 if it exists)
+const videoModalUrl = items.find((item: any) => item.fields?.Video?.value)?.fields?.Video?.value?.src;
+---
+
+<section class="hero-media">
+  <div class="swiper heroMediaSwiper">
+    <div class="swiper-wrapper">
+      {items.map((item: any) => {
+        const title = item.fields?.Title?.value;
+        const text = item.fields?.Text?.value;
+        const mediaDesktop = item.fields?.MediaDesktop?.value;
+        const ctaLinkFirst = item.fields?.CTALinkFirst?.value;
+        const ctaLinkSecond = item.fields?.CTALinkSecond?.value;
+        const video = item.fields?.Video?.value;
+        const playVideoText = item.fields?.PlayVideoText?.value;
+        const playVideoIcon = item.fields?.PlayVideoIcon;
+
+        // Check if media is video (has .mp4 extension)
+        const isVideo = mediaDesktop?.src?.endsWith('.mp4');
+
+        return (
+          <div class="swiper-slide">
+            <div class="hero-media--container">
+              <div class="hero-media--image">
+                {isVideo ? (
+                  <video playsinline autoplay loop muted>
+                    <source src={mediaDesktop.src} type="video/mp4" />
+                  </video>
+                ) : mediaDesktop?.src ? (
+                  <img
+                    class="img-responsive img-fill"
+                    src={mediaDesktop.src}
+                    alt={title || mediaDesktop.displayName}
+                  />
+                ) : null}
+              </div>
+              <div class="container container--big">
+                {title && <h1 class="hero-media--title rte" set:html={title} />}
+                {text && <div class="hero-media--text" set:html={text} />}
+                <div class="hero-media--buttons">
+                  {ctaLinkFirst?.href && (
+                    <a href={ctaLinkFirst.href} class="button button--transparent">
+                      {ctaLinkFirst.text}
+                    </a>
+                  )}
+                  {ctaLinkSecond?.href && (
+                    <a href={ctaLinkSecond.href} class="button button--transparent">
+                      {ctaLinkSecond.text}
+                    </a>
+                  )}
+                  {video && playVideoText && (
+                    <button class="button-icon button-icon--primary video-modal-btn" type="button">
+                      <span class="button-icon__icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="#000" viewBox="0 0 12 14" class="icon icon-play">
+                          <path d="M10.992 5.82L1.498.363A1 1 0 000 1.229v10.918a1 1 0 001.498.866l9.494-5.459a1 1 0 000-1.733z"></path>
+                        </svg>
+                      </span>
+                      <span class="button-icon__label">{playVideoText}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Pagination -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Video Modal -->
+  {videoModalUrl && (
+    <div class="modal video-modal">
+      <div class="modal-content">
+        <div class="modal-header"></div>
+        <div class="modal-body">
+          <div class="video-component type-modal">
+            <video controls width="800px" height="450px">
+              <source src={videoModalUrl} type="video/mp4" />
+            </video>
+            <div class="video-component--overview">
+              <button class="button-icon button-icon--primary" type="button">
+                <span class="button-icon__icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="#000" viewBox="0 0 12 14" class="icon icon-play">
+                    <path d="M10.992 5.82L1.498.363A1 1 0 000 1.229v10.918a1 1 0 001.498.866l9.494-5.459a1 1 0 000-1.733z"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+          <button class="button-icon button-icon--secondary modal-close-btn" type="button">
+            <span class="button-icon__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-close" fill="#000" viewBox="0 0 14 14">
+                <path fill-rule="evenodd" d="M12.858.707a1 1 0 010 1.414L2.121 12.858a1 1 0 11-1.414-1.414L11.444.707a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                <path fill-rule="evenodd" d="M.708.305a1 1 0 011.414 0L12.86 11.042a1 1 0 11-1.415 1.414L.708 1.72a1 1 0 010-1.415z" clip-rule="evenodd"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay, Pagination } from 'swiper/modules';
+
+  // Initialize Swiper
+  const swiper = new Swiper('.heroMediaSwiper', {
+    modules: [Autoplay, Pagination],
+    autoplay: {
+      delay: 8000,
+      disableOnInteraction: true,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+      bulletClass: 'swiper-pagination-bullet',
+      bulletActiveClass: 'swiper-pagination-bullet-active',
+    },
+    loop: false,
+    speed: 300,
+    effect: 'slide',
+  });
+
+  // Video modal functionality
+  const modalBtns = document.querySelectorAll('.video-modal-btn');
+  const modal = document.querySelector('.video-modal');
+  const closeBtn = document.querySelector('.modal-close-btn');
+  const video = modal?.querySelector('video');
+
+  modalBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modal?.classList.add('active');
+      video?.play();
+    });
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    modal?.classList.remove('active');
+    video?.pause();
+  });
+
+  // Close modal when clicking outside
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('active');
+      video?.pause();
+    }
+  });
+</script>
+
+<style>
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  .modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: -40px;
+    right: 0;
+  }
+</style>
