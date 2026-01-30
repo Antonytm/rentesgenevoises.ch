@@ -1,4 +1,7 @@
 ---
+import { Swiper, SwiperWrapper, SwiperSlide, SwiperPagination, } from "astro-swiper";
+import type { SwiperOptions } from "swiper/types";
+
 export interface Props {
   route?: any;
 }
@@ -13,11 +16,28 @@ const items = fields?.Items || [];
 
 // Get the first video URL for the modal (from slide 3 if it exists)
 const videoModalUrl = items.find((item: any) => item.fields?.Video?.value)?.fields?.Video?.value?.src;
+
+const swiperOptions: SwiperOptions = {
+  autoplay: {
+    delay: 8000,
+    disableOnInteraction: true,
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+    bulletClass: 'swiper-pagination-bullet',
+    bulletActiveClass: 'swiper-pagination-bullet-active',
+  },
+  loop: false,
+  speed: 300,
+  effect: 'slide',
+};
+
 ---
 
 <section class="hero-media">
-  <div class="swiper heroMediaSwiper">
-    <div class="swiper-wrapper">
+  <Swiper class="heroMediaSwiper" options={swiperOptions}>
+    <SwiperWrapper>
       {items.map((item: any) => {
         const title = item.fields?.Title?.value;
         const text = item.fields?.Text?.value;
@@ -32,7 +52,7 @@ const videoModalUrl = items.find((item: any) => item.fields?.Video?.value)?.fiel
         const isVideo = mediaDesktop?.src?.endsWith('.mp4');
 
         return (
-          <div class="swiper-slide">
+          <SwiperSlide>
             <div class="hero-media--container">
               <div class="hero-media--image">
                 {isVideo ? (
@@ -74,14 +94,14 @@ const videoModalUrl = items.find((item: any) => item.fields?.Video?.value)?.fiel
                 </div>
               </div>
             </div>
-          </div>
+          </SwiperSlide>
         );
       })}
-    </div>
+    </SwiperWrapper>
 
     <!-- Pagination -->
-    <div class="swiper-pagination"></div>
-  </div>
+    <SwiperPagination />
+  </Swiper>
 
   <!-- Video Modal -->
   {videoModalUrl && (
@@ -118,27 +138,6 @@ const videoModalUrl = items.find((item: any) => item.fields?.Video?.value)?.fiel
 </section>
 
 <script>
-  import Swiper from 'swiper';
-  import { Autoplay, Pagination } from 'swiper/modules';
-
-  // Initialize Swiper
-  const swiper = new Swiper('.heroMediaSwiper', {
-    modules: [Autoplay, Pagination],
-    autoplay: {
-      delay: 8000,
-      disableOnInteraction: true,
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-      bulletClass: 'swiper-pagination-bullet',
-      bulletActiveClass: 'swiper-pagination-bullet-active',
-    },
-    loop: false,
-    speed: 300,
-    effect: 'slide',
-  });
-
   // Video modal functionality
   const modalBtns = document.querySelectorAll('.video-modal-btn');
   const modal = document.querySelector('.video-modal');

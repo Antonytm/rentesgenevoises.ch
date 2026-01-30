@@ -1,4 +1,7 @@
 ---
+import { Swiper, SwiperWrapper, SwiperSlide, SwiperScrollbar, } from "astro-swiper";
+import type { SwiperOptions } from "swiper/types";
+
 export interface Props {
   route?: any;
 }
@@ -12,6 +15,33 @@ const rendering = route?.rendering;
 const items = fields?.Items || [];
 const titleThin = fields?.TitleThin?.value;
 const titleItalic = fields?.TitleItalic?.value;
+
+const swiperOptions: SwiperOptions = {
+  slidesPerView: 5,
+  spaceBetween: 30,
+  scrollbar: {
+    el: '.swiper-scrollbar',
+    draggable: true,
+  },
+  breakpoints: {
+    // Mobile
+    0: {
+      slidesPerView: 1,
+      spaceBetween: 30,
+    },
+    // Tablet
+    767: {
+      slidesPerView: 2,
+      spaceBetween: 30,
+    },
+    // Desktop
+    1024: {
+      slidesPerView: 5,
+      spaceBetween: 30,
+    },
+  },
+};
+
 ---
 
 <div class="media-overview background-gradient">
@@ -27,8 +57,8 @@ const titleItalic = fields?.TitleItalic?.value;
       </section>
     )}
     <div class="media-overview--content products-preview expand">
-      <div class="swiper ProductsSwiper">
-        <div class="swiper-wrapper">
+      <Swiper class="ProductsSwiper" options={swiperOptions}>
+        <SwiperWrapper>
           {items.map((item: any) => {
             const subtitle = item.fields?.Subtitle?.value;
             const description = item.fields?.Description?.value;
@@ -36,7 +66,7 @@ const titleItalic = fields?.TitleItalic?.value;
             const url = item.url;
 
             return (
-              <div class="swiper-slide">
+              <SwiperSlide>
                 <a class="showcase-description-item portrait" href={url || '#'}>
                   <div class="showcase-description-item--image">
                     {mediaDesktop?.src && (
@@ -59,45 +89,12 @@ const titleItalic = fields?.TitleItalic?.value;
                     </div>
                   </div>
                 </a>
-              </div>
+              </SwiperSlide>
             );
           })}
-        </div>
-        <div class="swiper-scrollbar"></div>
-      </div>
+        </SwiperWrapper>
+        <SwiperScrollbar/>
+      </Swiper>
     </div>
   </div>
 </div>
-
-<script>
-  import Swiper from 'swiper';
-  import { Scrollbar } from 'swiper/modules';
-
-  // Initialize Products Swiper
-  const productsSwiper = new Swiper('.ProductsSwiper', {
-    modules: [Scrollbar],
-    slidesPerView: 5,
-    spaceBetween: 30,
-    scrollbar: {
-      el: '.swiper-scrollbar',
-      draggable: true,
-    },
-    breakpoints: {
-      // Mobile
-      0: {
-        slidesPerView: 1,
-        spaceBetween: 30,
-      },
-      // Tablet
-      767: {
-        slidesPerView: 2,
-        spaceBetween: 30,
-      },
-      // Desktop
-      1024: {
-        slidesPerView: 5,
-        spaceBetween: 30,
-      },
-    },
-  });
-</script>
